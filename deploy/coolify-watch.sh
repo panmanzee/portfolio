@@ -18,7 +18,11 @@ dig() { "${C[@]}" -I -K <(ghcr_auth) -H "Accept: $acc" "https://ghcr.io/v2/$REPO
 new=$(dig latest); [ -n "$new" ] || { echo "no digest for latest"; exit 1; }
 [ "$new" = "$(cat "$STATE" 2>/dev/null || true)" ] && exit 0
 tag=latest
-manifest=$("${C[@]}" -K <(ghcr_auth) -H "Accept: $acc" "https://ghcr.io/v2/$REPO/manifests/$new")
+get_manifest() { "${C[@]}" -K <(ghcr_auth) -H "Accept: $acc" "https://ghcr.io/v2/$REPO/manifests/$1"; }
+manifest=$(get_manifest "$new")
+# an index (multi-platform or with attestations): follow the linux platform manifest to reach the config
+child=$(printf '%s' "$manifest" | python3 -c 'import sys,json;m=json.load(sys.stdin);print(next((x["digest"] for x in m.get("manifests",[]) if x.get("platform",{}).get("os")=="linux"),""))')
+[ -z "$child" ] || manifest=$(get_manifest "$child")
 cfg=$(printf '%s' "$manifest" | python3 -c 'import sys,json;m=json.load(sys.stdin);print(m.get("config",{}).get("digest",""))')
 if [ -n "$cfg" ]; then
   rev=$("${C[@]}" -L -K <(ghcr_auth) "https://ghcr.io/v2/$REPO/blobs/$cfg" | python3 -c 'import sys,json;print((json.load(sys.stdin).get("config",{}).get("Labels") or {}).get("org.opencontainers.image.revision",""))')
