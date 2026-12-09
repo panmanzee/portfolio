@@ -1,0 +1,44 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  IMAGE: ghcr.io/panmanzee/portfolio
+jobs:
+  html:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: html structure and link check
+        run: python3 scripts/check.py
+      - name: html validator (vnu)
+        run: docker run --rm -v "$PWD/site:/site:ro" ghcr.io/validator/validator@sha256:a4fcd9bf3df8747b6974c15c92a28c9664b1eb87b7d685a7631107b76ebe2605 vnu --errors-only --skip-non-html /site/index.html
+  image:
+    needs: html
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - run: docker build -t $IMAGE:sha-${GITHUB_SHA::7} .
+      - name: trivy scan (HIGH/CRITICAL fail)
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
+            aquasec/trivy:0.58.1@sha256:ab70a02200597efa04748f210f793936eb647cbcdb0ea69cc30b226d6f5a22c7 image \
+            --severity HIGH,CRITICAL --ignore-unfixed --no-progress --exit-code 1 $IMAGE:sha-${GITHUB_SHA::7}
+      - name: smoke test (200, headers, non-root, read-only)
+        run: bash scripts/smoke-test.sh $IMAGE:sha-${GITHUB_SHA::7}
+      - name: push to GHCR
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker tag $IMAGE:sha-${GITHUB_SHA::7} $IMAGE:latest
+          docker push $IMAGE:sha-${GITHUB_SHA::7}
+          docker push $IMAGE:latest
