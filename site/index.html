@@ -10,14 +10,20 @@
 <meta property="og:description" content="Three projects built as code, tested and measured.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://portfolio.pandeploy.dev/">
+<meta property="og:site_name" content="Pongpanot Sribenjalux">
+<meta property="og:image" content="https://portfolio.pandeploy.dev/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Grafana dashboard of the company network lab: BGP, BFD and OSPF state">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#projects">Skip to projects</a>
+<a class="skip" href="#top">Skip to main content</a>
 <header class="top">
   <nav aria-label="Main">
-    <a class="brand" href="#top">PS</a>
+    <a class="brand" href="#top" aria-label="Pongpanot Sribenjalux, top of page">PS</a>
     <ul>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#skills">Skills</a></li>
@@ -25,7 +31,7 @@
     </ul>
   </nav>
 </header>
-<main id="top">
+<main id="top" tabindex="-1">
   <section class="hero">
     <p class="eyebrow">Network, Cloud &amp; DevOps</p>
     <h1>Pongpanot Sribenjalux</h1>
@@ -72,7 +78,7 @@
         <p>Infrastructure as code for my own Proxmox mini PC. The live containers were imported into Terraform read-only, so production is never changed by accident.</p>
         <ul>
           <li>Imported live LXCs with a read-only <code>PVEAuditor</code> token: plan exits with <strong>0 changes</strong>.</li>
-          <li><code>prevent_destroy</code> in code, Ansible on production only in <code>--check --diff</code>.</li>
+          <li><code>prevent_destroy</code> in code. Ansible on production runs in <code>--check --diff</code>; the one real apply was the scoped monitoring stack behind the dashboard above.</li>
           <li>CI runs <code>terraform test</code>, ansible-lint, container converge tests and Trivy.</li>
         </ul>
         <p class="links"><a href="https://github.com/panmanzee/panhomelab-iac">Repository<span class="sr"> panhomelab-iac</span> →</a></p>
@@ -86,7 +92,7 @@
       <div class="body">
         <h3>AWS Delivery Platform</h3>
         <p class="tags">GitHub Actions · Trivy · GHCR · Argo CD · kind · Terraform · LocalStack · Prometheus</p>
-        <p>A small API delivered the way a production team would: tested, scanned, pushed to a registry and rolled out by GitOps. This site is deployed the same way.</p>
+        <p>A small API delivered the way a production team would: tested, scanned, pushed to a registry and rolled out by GitOps. (This site uses a simpler path: CI, GHCR, then a polling watcher on Coolify. Not GitOps.)</p>
         <ul>
           <li>CI/CD with Trivy scan, image pushed to GHCR, Argo CD rolls it out on kind.</li>
           <li>SLO alert drill: a release injects <strong>50% errors</strong>, the burn-rate alert fires, rollback clears it.</li>
@@ -111,6 +117,7 @@
   <section id="contact" aria-labelledby="h-contact">
     <h2 id="h-contact">Contact</h2>
     <p>Looking for an internship in network, cloud or DevOps engineering.</p>
+    <p><strong>Internship: March-April 2027, Bangkok</strong></p>
     <ul class="contact">
       <li><span>Email</span><a href="mailto:pongpanot.sribenjalux&#64;gmail.com">pongpanot.sribenjalux&#64;gmail.com</a></li>
       <li><span>GitHub</span><a href="https://github.com/panmanzee">github.com/panmanzee</a></li>
@@ -119,7 +126,7 @@
   </section>
 </main>
 <footer>
-  <p>Static page, served by nginx on my own Coolify host. Built and shipped by GitHub Actions → Trivy → GHCR. <a href="https://github.com/panmanzee/portfolio">Source</a></p>
+  <p>Static page, served by nginx on my own Coolify host. Built by GitHub Actions → Trivy → GHCR; a timer on Coolify polls the registry and deploys new images. <a href="https://github.com/panmanzee/portfolio">Source</a></p>
 </footer>
 </body>
 </html>

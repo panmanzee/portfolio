@@ -22,22 +22,39 @@ jobs:
   image:
     needs: html
     runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - run: docker build --label org.opencontainers.image.revision=$GITHUB_SHA -t $IMAGE:sha-${GITHUB_SHA::7} .
+      - name: trivy scan (HIGH/CRITICAL fail)
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
+            aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 image \
+            --severity HIGH,CRITICAL --ignore-unfixed --no-progress --exit-code 1 $IMAGE:sha-${GITHUB_SHA::7}
+      - name: smoke test (200, headers, non-root, read-only)
+        run: bash scripts/smoke-test.sh $IMAGE:sha-${GITHUB_SHA::7}
+      - name: save the tested image
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        run: docker save $IMAGE:sha-${GITHUB_SHA::7} -o image.tar
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        with:
+          name: image
+          path: image.tar
+          retention-days: 1
+  push:
+    needs: image
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
     permissions:
       contents: read
       packages: write
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - run: docker build -t $IMAGE:sha-${GITHUB_SHA::7} .
-      - name: trivy scan (HIGH/CRITICAL fail)
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: image
+      - name: push the image that passed the scan and smoke test
         run: |
-          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
-            aquasec/trivy:0.58.1@sha256:ab70a02200597efa04748f210f793936eb647cbcdb0ea69cc30b226d6f5a22c7 image \
-            --severity HIGH,CRITICAL --ignore-unfixed --no-progress --exit-code 1 $IMAGE:sha-${GITHUB_SHA::7}
-      - name: smoke test (200, headers, non-root, read-only)
-        run: bash scripts/smoke-test.sh $IMAGE:sha-${GITHUB_SHA::7}
-      - name: push to GHCR
-        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-        run: |
+          docker load -i image.tar
           echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
           docker tag $IMAGE:sha-${GITHUB_SHA::7} $IMAGE:latest
           docker push $IMAGE:sha-${GITHUB_SHA::7}

@@ -1,6 +1,29 @@
 [Unit]
 Description=Deploy new portfolio image to Coolify
+After=network-online.target
+
 [Service]
 Type=oneshot
 Environment=APP_UUID=lyojihklpare6nfkcqiryqtu
+# root reads the token and hands it over as a credential; the service itself cannot see /root
+LoadCredential=token:/root/.coolify_portfolio_token
 ExecStart=/usr/local/bin/coolify-watch.sh
+TimeoutStartSec=120
+StateDirectory=portfolio-watch
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=true
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+SystemCallArchitectures=native
+CapabilityBoundingSet=
