@@ -1,0 +1,6 @@
+[Unit]
+Description=Deploy new portfolio image to Coolify
+[Service]
+Type=oneshot
+Environment=APP_UUID=lyojihklpare6nfkcqiryqtu
+ExecStart=/usr/local/bin/coolify-watch.sh
