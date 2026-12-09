@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 800" role="img" aria-labelledby="t"><title id="t">Homelab: one Proxmox node with two LXC guests, managed by Terraform and Ansible, published through a Cloudflare tunnel</title>
+<rect width="1500" height="800" fill="#0f1720"/>
+<g font-family="system-ui,Segoe UI,Roboto,sans-serif" fill="#e6edf3" font-size="26">
+<g stroke="#3b4a5c" stroke-width="2" fill="none">
+<rect x="360" y="150" width="820" height="520" rx="18" fill="#141e29"/>
+<rect x="400" y="260" width="340" height="300" rx="14" fill="#1b2836"/>
+<rect x="800" y="260" width="340" height="300" rx="14" fill="#1b2836"/>
+</g>
+<g stroke="#58a6ff" stroke-width="3" fill="none" marker-end="url(#a)">
+<path d="M170 330 H360"/><path d="M170 470 H360"/><path d="M970 150 V90 H1240"/>
+</g>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#58a6ff"/></marker></defs>
+<text x="390" y="200" font-size="30" font-weight="700">Proxmox VE node (i5-4570T, 8 GB)</text>
+<text x="420" y="310" font-weight="700">LXC 101 workhub</text>
+<text x="420" y="360" fill="#9fb0c3" font-size="23">docker compose stacks</text>
+<text x="420" y="400" fill="#9fb0c3" font-size="23">n8n, Postgres, own APIs</text>
+<text x="420" y="440" fill="#9fb0c3" font-size="23">Tailscale admin</text>
+<text x="820" y="310" font-weight="700">LXC 102 cloudhost</text>
+<text x="820" y="360" fill="#9fb0c3" font-size="23">Coolify + Traefik</text>
+<text x="820" y="400" fill="#9fb0c3" font-size="23">hosts pandeploy.dev apps</text>
+<text x="820" y="440" fill="#9fb0c3" font-size="23">cloudflared tunnel</text>
+<text x="420" y="620" fill="#7ee787" font-size="23">imported read-only · plan: 0 changes</text>
+<text x="60" y="300" font-weight="700">Terraform</text><text x="60" y="340" fill="#9fb0c3" font-size="22">bpg/proxmox</text>
+<text x="60" y="440" font-weight="700">Ansible</text><text x="60" y="480" fill="#9fb0c3" font-size="22">--check --diff</text>
+<text x="1090" y="75" font-weight="700">Cloudflare</text>
+<text x="400" y="725" fill="#9fb0c3" font-size="22">prevent_destroy in code · CI: terraform test, ansible-lint, Trivy</text>
+</g></svg>

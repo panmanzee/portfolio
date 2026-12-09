@@ -1,0 +1,7 @@
+.git
+.env
+*.pem
+*id_rsa*
+*id_ed25519*
+*vault_pass*
+node_modules/

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pongpanot Sribenjalux · Network, Cloud &amp; DevOps</title>
+<meta name="description" content="Computer Engineering student at KMITL building network, cloud and DevOps projects as code: BGP/BFD lab, Proxmox homelab IaC, CI/CD delivery platform.">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Pongpanot Sribenjalux · Network, Cloud &amp; DevOps">
+<meta property="og:description" content="Three projects built as code, tested and measured.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://portfolio.pandeploy.dev/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#projects">Skip to projects</a>
+<header class="top">
+  <nav aria-label="Main">
+    <a class="brand" href="#top">PS</a>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="top">
+  <section class="hero">
+    <p class="eyebrow">Network, Cloud &amp; DevOps</p>
+    <h1>Pongpanot Sribenjalux</h1>
+    <p class="lead">Computer Engineering student (year 3) at KMITL. I build networks and platforms as code, then break them on purpose and measure what happens.</p>
+    <p class="cta">
+      <a class="btn primary" href="#projects">See projects</a>
+      <a class="btn" href="https://github.com/panmanzee">GitHub</a>
+    </p>
+    <dl class="stats" aria-label="Headline numbers">
+      <div><dt>BFD failover</dt><dd>0.7 s <small>vs 170 s without</small></dd></div>
+      <div><dt>Automated tests</dt><dd>75 <small>0 skipped</small></dd></div>
+      <div><dt>Terraform plan on live LXCs</dt><dd>0 <small>changes</small></dd></div>
+      <div><dt>SLO alert drill</dt><dd>50% <small>injected errors</small></dd></div>
+    </dl>
+  </section>
+
+  <section id="projects" aria-labelledby="h-projects">
+    <h2 id="h-projects">Projects</h2>
+
+    <article class="card">
+      <figure>
+        <img src="img/network-dashboard.webp" width="1500" height="800" alt="Grafana dashboard of the running company network lab: BGP, BFD and OSPF state, interface traffic" loading="lazy" decoding="async">
+      </figure>
+      <div class="body">
+        <h3>Company Network as Code</h3>
+        <p class="tags">FRR · BGP/BFD · OSPF · WireGuard · nftables · Containerlab · Ansible · Prometheus</p>
+        <p>HQ, branch and a simulated ISP, built from one YAML file. Python/Jinja2 renders every router and switch config, Ansible applies it, pytest proves it works.</p>
+        <ul>
+          <li><strong>0.7 s</strong> failover to the backup ISP on a silent link failure with BFD; <strong>170 s</strong> without it.</li>
+          <li><strong>75 tests</strong>, none skipped: 52 against the live lab, 23 offline in CI.</li>
+          <li>Idempotent Ansible: wipe the firewall, one run repairs it, the next run reports <code>changed=0</code>.</li>
+        </ul>
+        <p class="links"><a href="https://github.com/panmanzee/pan-company-network">Repository<span class="sr"> pan-company-network</span> →</a></p>
+      </div>
+    </article>
+
+    <article class="card flip">
+      <figure>
+        <img src="img/homelab-diagram.svg" width="1500" height="800" alt="Diagram: one Proxmox node with LXC 101 workhub and LXC 102 cloudhost, managed by Terraform and Ansible, published through Cloudflare" loading="lazy" decoding="async">
+      </figure>
+      <div class="body">
+        <h3>Homelab IaC</h3>
+        <p class="tags">Proxmox VE · Terraform · Ansible · Tailscale · GitHub Actions · Trivy</p>
+        <p>Infrastructure as code for my own Proxmox mini PC. The live containers were imported into Terraform read-only, so production is never changed by accident.</p>
+        <ul>
+          <li>Imported live LXCs with a read-only <code>PVEAuditor</code> token: plan exits with <strong>0 changes</strong>.</li>
+          <li><code>prevent_destroy</code> in code, Ansible on production only in <code>--check --diff</code>.</li>
+          <li>CI runs <code>terraform test</code>, ansible-lint, container converge tests and Trivy.</li>
+        </ul>
+        <p class="links"><a href="https://github.com/panmanzee/panhomelab-iac">Repository<span class="sr"> panhomelab-iac</span> →</a></p>
+      </div>
+    </article>
+
+    <article class="card">
+      <figure>
+        <img src="img/delivery-dashboard.webp" width="1500" height="985" alt="Grafana dashboard during an incident drill: error ratio rises to 50 percent, the fast-burn alert fires, then clears after rollback" loading="lazy" decoding="async">
+      </figure>
+      <div class="body">
+        <h3>AWS Delivery Platform</h3>
+        <p class="tags">GitHub Actions · Trivy · GHCR · Argo CD · kind · Terraform · LocalStack · Prometheus</p>
+        <p>A small API delivered the way a production team would: tested, scanned, pushed to a registry and rolled out by GitOps. This site is deployed the same way.</p>
+        <ul>
+          <li>CI/CD with Trivy scan, image pushed to GHCR, Argo CD rolls it out on kind.</li>
+          <li>SLO alert drill: a release injects <strong>50% errors</strong>, the burn-rate alert fires, rollback clears it.</li>
+          <li>Terraform VPC, compute and IAM applied against <strong>LocalStack</strong> (no real AWS account; the repo says which parts are emulated).</li>
+        </ul>
+        <p class="links"><a href="https://github.com/panmanzee/aws-delivery-platform">Repository<span class="sr"> aws-delivery-platform</span> →</a></p>
+      </div>
+    </article>
+  </section>
+
+  <section id="skills" aria-labelledby="h-skills">
+    <h2 id="h-skills">Skills</h2>
+    <ul class="chips">
+      <li>BGP</li><li>BFD</li><li>OSPF</li><li>VLAN / 802.1Q</li><li>WireGuard</li><li>nftables</li><li>FRR</li><li>Containerlab</li>
+      <li>Linux</li><li>Docker</li><li>Proxmox</li><li>Kubernetes (kind)</li><li>Argo CD</li>
+      <li>Terraform</li><li>Ansible</li><li>GitHub Actions</li><li>Trivy</li>
+      <li>Prometheus</li><li>Grafana</li><li>Alertmanager</li>
+      <li>Python</li><li>pytest</li><li>Bash</li><li>AWS (LocalStack)</li>
+    </ul>
+  </section>
+
+  <section id="contact" aria-labelledby="h-contact">
+    <h2 id="h-contact">Contact</h2>
+    <p>Looking for an internship in network, cloud or DevOps engineering.</p>
+    <ul class="contact">
+      <li><span>Email</span><a href="mailto:pongpanot.sribenjalux@gmail.com">pongpanot.sribenjalux@gmail.com</a></li>
+      <li><span>GitHub</span><a href="https://github.com/panmanzee">github.com/panmanzee</a></li>
+      <li><span>LinkedIn</span><a href="https://linkedin.com/in/pongpanot-sribenjaluk">linkedin.com/in/pongpanot-sribenjaluk</a></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <p>Static page, served by nginx on my own Coolify host. Built and shipped by GitHub Actions → Trivy → GHCR. <a href="https://github.com/panmanzee/portfolio">Source</a></p>
+</footer>
+</body>
+</html>
