@@ -64,6 +64,7 @@
           <li><strong>75 tests</strong>, none skipped: 52 against the live lab, 23 offline in CI.</li>
           <li>Idempotent Ansible: wipe the firewall, one run repairs it, the next run reports <code>changed=0</code>.</li>
         </ul>
+        <p class="demo">Demo (31 s, recorded run): ping branch → HQ while the primary ISP link fails silently; BFD switches to the backup ISP in <strong>0.83 s</strong>, 5 of 67 pings lost. <a href="https://github.com/panmanzee/pan-company-network/blob/main/docs/demo/failover.gif">Watch the demo<span class="sr"> for pan-company-network</span> →</a></p>
         <p class="links"><a href="https://github.com/panmanzee/pan-company-network">Repository<span class="sr"> pan-company-network</span> →</a></p>
       </div>
     </article>
@@ -81,6 +82,7 @@
           <li><code>prevent_destroy</code> in code. Ansible on production runs in <code>--check --diff</code>; the one real apply was the scoped monitoring stack behind the dashboard above.</li>
           <li>CI runs <code>terraform test</code>, ansible-lint, container converge tests and Trivy.</li>
         </ul>
+        <p class="demo">Demo (35 s, recorded run): Terraform/tflint/ansible-lint and the test suites passing, then the live Homelab Hub status page. <a href="https://github.com/panmanzee/panhomelab-iac/blob/main/docs/demo/homelab.gif">Watch the demo<span class="sr"> for panhomelab-iac</span> →</a></p>
         <p class="links"><a href="https://github.com/panmanzee/panhomelab-iac">Repository<span class="sr"> panhomelab-iac</span> →</a></p>
       </div>
     </article>
@@ -98,6 +100,7 @@
           <li>SLO alert drill: a release injects <strong>50% errors</strong>, the burn-rate alert fires, rollback clears it.</li>
           <li>Terraform VPC, compute and IAM applied against <strong>LocalStack</strong> (no real AWS account; the repo says which parts are emulated).</li>
         </ul>
+        <p class="demo">Demo (40 s, recorded run): Argo CD synced, a 50% error release, the burn-rate alert firing in Grafana, <code>git revert</code> rollback, recovery. <a href="https://github.com/panmanzee/aws-delivery-platform/blob/main/docs/demo/delivery.gif">Watch the demo<span class="sr"> for aws-delivery-platform</span> →</a></p>
         <p class="links"><a href="https://github.com/panmanzee/aws-delivery-platform">Repository<span class="sr"> aws-delivery-platform</span> →</a></p>
       </div>
     </article>

@@ -39,6 +39,8 @@ h2{font-size:1.9rem;margin:0 0 1.5rem;letter-spacing:-.01em}
 .card li{margin:.35rem 0}
 code{background:var(--chip);padding:.1em .35em;border-radius:4px;font-size:.9em}
 .links{font-weight:600;margin-bottom:0}
+.demo{font-size:.92em;border-left:3px solid var(--accent,#7aa2f7);padding-left:.6em}
+.demo a{font-weight:600;white-space:nowrap}
 .chips{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0;margin:0}
 .chips li{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:.3rem .85rem;font-size:.92rem}
 .contact{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.6rem}
