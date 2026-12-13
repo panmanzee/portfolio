@@ -32,6 +32,12 @@ for l in p.links:
     elif l.startswith(("http://", "https://")): ext.append(l)
     elif l.startswith("mailto:"): pass
     elif not (root / l).exists(): errs.append("missing file " + l)
+# modules loaded from js files (dynamic import) must exist too
+for js in (root / "js").glob("*.js"):
+    for m in re.findall(r"""import\(\s*['"](\./[^'"]+)['"]\s*\)""", js.read_text()):
+        if not (js.parent / m).exists(): errs.append(f"missing module {m} (from js/{js.name})")
+if "<script>" in html or re.search(r"<script(?![^>]*\bsrc=)[^>]*>", html): errs.append("inline script (CSP allows only 'self')")
+if re.search(r'\sstyle="', html): errs.append("inline style attribute (CSP allows only 'self')")
 if not offline:
     for u in sorted(set(ext)):
         try:

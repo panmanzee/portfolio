@@ -13,9 +13,12 @@ for k in content-security-policy x-content-type-options x-frame-options referrer
   echo "$h" | grep -qi "^$k:" || { echo "missing header $k"; exit 1; }
 done
 echo "$h" | grep -q 'Pongpanot Sribenjaluk'
-for p in style.css img/network-dashboard.webp img/delivery-dashboard.webp img/homelab-dashboard.webp favicon.svg img/og.jpg; do
+for p in style.css js/app.js js/scene.js img/network-dashboard.webp img/delivery-dashboard.webp img/homelab-dashboard.webp favicon.svg img/og.jpg; do
   [ "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:18080/$p)" = 200 ] || { echo "bad $p"; exit 1; }
 done
+ct=$(curl -s -o /dev/null -w '%{content_type}' http://127.0.0.1:18080/js/scene.js)
+echo "$ct" | grep -q javascript || { echo "js/scene.js served as $ct"; exit 1; }
+echo "$h" | grep -i '^content-security-policy:' | grep -q "script-src 'self'" || { echo "csp without script-src 'self'"; exit 1; }
 hz=$(curl -si http://127.0.0.1:18080/healthz)
 echo "$hz" | grep -ci "^content-type:" | grep -qx 1 || { echo "healthz content-type not exactly once"; exit 1; }
 echo "$hz" | grep -qi "^x-content-type-options:" || { echo "healthz lost security headers"; exit 1; }

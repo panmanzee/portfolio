@@ -4,7 +4,7 @@
 
 One-page portfolio of Pongpanot Sribenjaluk (Network, Cloud & DevOps): https://portfolio.pandeploy.dev
 
-Plain static HTML and CSS, no framework, no JavaScript, no external fonts or requests. It is served by nginx (unprivileged, port 8080) and shipped the same way as [aws-delivery-platform](https://github.com/panmanzee/aws-delivery-platform): build, scan, push to GHCR, then the platform pulls the image.
+Plain static HTML and CSS with one small script, no framework, no external fonts or requests. The hero has an interactive 3D network topology (three.js) that is built entirely in code: every router, switch, server and packet is procedural geometry, no downloaded models. It loads after the page is readable; without WebGL 2 or with `prefers-reduced-motion` the page shows an inline SVG diagram instead. It is served by nginx (unprivileged, port 8080) and shipped the same way as [aws-delivery-platform](https://github.com/panmanzee/aws-delivery-platform): build, scan, push to GHCR, then the platform pulls the image.
 
 ## How it deploys
 
@@ -27,7 +27,8 @@ flowchart LR
 
 ## Change the content
 
-- Edit `site/index.html` and `site/style.css`.
+- Edit `site/index.html` and `site/style.css`. `site/js/app.js` handles the scroll reveal and lazy-loads the 3D scene; the CSP allows scripts from `'self'` only, so no inline scripts or `style=""` attributes.
+- 3D scene: sources in `src/scene/` (`topology.js` holds the devices, links and labels, `devices.js` the procedural models, `main.js` camera, interaction and the link-failure drill). three.js 0.187.0 is vendored unminified in `vendor/three/` (MIT, see `vendor/three/LICENSE`) and stays out of the image. Rebuild the minified bundle `site/js/scene.js` with `bash scripts/build-scene.sh` (esbuild via npx) and commit it; CI does not run Node.
 - Homelab card: it shows `site/img/homelab-dashboard.webp` (1500 px wide, a screenshot of the live Grafana dashboard). To replace it, keep the file name or update `src`, `width`, `height` and `scripts/smoke-test.sh`.
 - Social preview: `site/img/og.jpg` (1200x630) for the `og:image` tag.
 - Local check: `python3 scripts/check.py --offline`, build the image from the `Dockerfile`, then `bash scripts/smoke-test.sh <image>`.

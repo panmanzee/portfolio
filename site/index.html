@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pongpanot Sribenjaluk · Network, Cloud &amp; DevOps</title>
 <meta name="description" content="Computer Engineering student at KMITL building network, cloud and DevOps projects as code: BGP/BFD lab, Proxmox homelab IaC, CI/CD delivery platform.">
-<meta name="color-scheme" content="dark light">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a1017">
 <meta property="og:title" content="Pongpanot Sribenjaluk · Network, Cloud &amp; DevOps">
 <meta property="og:description" content="Three projects built as code, tested and measured.">
 <meta property="og:type" content="website">
@@ -18,113 +19,289 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
+<script type="module" src="js/app.js"></script>
 </head>
 <body>
 <a class="skip" href="#top">Skip to main content</a>
 <header class="top">
   <nav aria-label="Main">
-    <a class="brand" href="#top" aria-label="Pongpanot Sribenjaluk, top of page">PS</a>
+    <a class="brand" href="#top" aria-label="Pongpanot Sribenjaluk, top of page">PS<span aria-hidden="true">_</span></a>
     <ul>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#skills">Skills</a></li>
+      <li><a href="#about">About</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
 </header>
 <main id="top" tabindex="-1">
-  <section class="hero">
-    <p class="eyebrow">Network, Cloud &amp; DevOps</p>
-    <h1>Pongpanot Sribenjaluk</h1>
-    <p class="lead">Computer Engineering student (year 3) at KMITL. I build networks and platforms as code, then break them on purpose and measure what happens.</p>
-    <p class="cta">
-      <a class="btn primary" href="#projects">See projects</a>
-      <a class="btn" href="https://github.com/panmanzee">GitHub</a>
-    </p>
-    <dl class="stats" aria-label="Headline numbers">
-      <div><dt>BFD failover</dt><dd>0.7 s <small>vs 170 s without</small></dd></div>
-      <div><dt>Automated tests</dt><dd>75 <small>0 skipped</small></dd></div>
-      <div><dt>Terraform plan on live LXCs</dt><dd>0 <small>changes</small></dd></div>
-      <div><dt>SLO alert drill</dt><dd>50% <small>injected errors</small></dd></div>
+  <section class="hero" aria-labelledby="h-name">
+    <div class="hero-text">
+      <h1 id="h-name">Pongpanot Sribenjaluk</h1>
+      <p class="role">Network · Cloud · DevOps</p>
+      <p class="lead">Computer Engineering student (year 3) at KMITL. I build networks and platforms as code, then break them on purpose and measure what happens.</p>
+      <p class="cta">
+        <a class="btn primary" href="#projects">View projects</a>
+        <a class="btn" href="https://github.com/panmanzee">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/pongpanot-sribenjaluk-802346413/">LinkedIn</a>
+      </p>
+      <p class="avail"><span class="dot" aria-hidden="true"></span>Looking for a network, cloud or DevOps internship: March-April 2027, Bangkok.</p>
+    </div>
+
+    <div class="hero-visual">
+      <div class="stage" id="stage">
+        <figure class="topo-fallback">
+          <svg class="topo" viewBox="0 0 640 430" role="img" aria-labelledby="topo-title topo-desc">
+            <title id="topo-title">Topology of the three projects</title>
+            <desc id="topo-desc">Company network lab: HQ edge and branch edge routers, a simulated ISP (AS64500) with routers isp-pe1 and isp-pe2, a primary and a backup uplink from HQ to the same ISP, a WireGuard tunnel between the sites and VLAN switches. Homelab: a Proxmox VE mini PC running LXC 101 workhub and LXC 102 cloudhost, managed by Terraform and Ansible. Delivery platform: git push, GitHub Actions, GHCR, Argo CD, kind cluster.</desc>
+            <defs>
+              <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 8 4 0 8z" class="t-arrow"/></marker>
+            </defs>
+            <g class="t-group">
+              <text x="20" y="26" class="t-title">Company network lab</text>
+              <ellipse cx="200" cy="70" rx="90" ry="26" class="t-cloud"/>
+              <text x="200" y="74" class="t-label t-mid">ISP AS64500 (simulated)</text>
+              <path d="M168 95 142 117M232 95 258 117" class="t-link t-dim"/>
+              <path d="M153 130H247" class="t-link t-dim"/>
+              <path d="M140 143 86 209" class="t-link t-primary"/>
+              <path d="M260 143 92 213" class="t-link t-backup"/>
+              <path d="M260 143 314 209" class="t-link t-primary"/>
+              <path d="M93 226Q200 300 307 226" class="t-link t-wg"/>
+              <circle cx="140" cy="130" r="13" class="t-node"/>
+              <circle cx="260" cy="130" r="13" class="t-node"/>
+              <circle cx="80" cy="220" r="13" class="t-node"/>
+              <circle cx="320" cy="220" r="13" class="t-node"/>
+              <text x="122" y="134" class="t-label t-end">isp-pe1</text>
+              <text x="278" y="134" class="t-label">isp-pe2</text>
+              <text x="62" y="224" class="t-label t-end">hq-edge</text>
+              <text x="338" y="224" class="t-label">br-edge</text>
+              <text x="104" y="166" class="t-small t-end">primary uplink</text>
+              <text x="180" y="196" class="t-small">backup uplink</text>
+              <text x="200" y="282" class="t-small t-mid t-wgtext">WireGuard + OSPF</text>
+              <path d="M80 233V300M320 233V300" class="t-link t-trunk"/>
+              <rect x="40" y="300" width="80" height="20" rx="3" class="t-node"/>
+              <rect x="280" y="300" width="80" height="20" rx="3" class="t-node"/>
+              <text x="80" y="314" class="t-label t-mid">hq-sw</text>
+              <text x="320" y="314" class="t-label t-mid">br-sw</text>
+              <path d="M60 320 45 346M80 320V346M100 320 115 346" class="t-link t-trunk"/>
+              <path d="M308 320 300 346M332 320 340 346" class="t-link t-trunk"/>
+              <rect x="34" y="346" width="22" height="16" rx="2" class="t-host t-v10"/>
+              <rect x="69" y="346" width="22" height="16" rx="2" class="t-host t-v20"/>
+              <rect x="104" y="346" width="22" height="16" rx="2" class="t-host t-v30"/>
+              <rect x="289" y="346" width="22" height="16" rx="2" class="t-host t-v10"/>
+              <rect x="329" y="346" width="22" height="16" rx="2" class="t-host t-v30"/>
+              <text x="80" y="382" class="t-small t-mid">VLAN 10 · 20 · 30</text>
+              <text x="320" y="382" class="t-small t-mid">VLAN 10 · 30</text>
+            </g>
+            <g class="t-group">
+              <text x="412" y="26" class="t-title">Homelab</text>
+              <rect x="420" y="44" width="106" height="24" rx="3" class="t-node"/>
+              <text x="473" y="60" class="t-label t-mid">panhomelab-iac</text>
+              <path d="M473 68V104" class="t-link t-iac" marker-end="url(#arr)"/>
+              <text x="482" y="90" class="t-small">Terraform · Ansible</text>
+              <circle cx="596" cy="64" r="14" class="t-node"/>
+              <text x="596" y="40" class="t-small t-mid">pandeploy.dev</text>
+              <path d="M598 134V79" class="t-link t-tunnel"/>
+              <rect x="420" y="106" width="196" height="96" rx="8" class="t-box"/>
+              <text x="430" y="124" class="t-label">Proxmox VE mini PC</text>
+              <rect x="430" y="134" width="84" height="56" rx="3" class="t-node"/>
+              <rect x="522" y="134" width="84" height="56" rx="3" class="t-node"/>
+              <text x="472" y="158" class="t-label t-mid">LXC 101</text>
+              <text x="472" y="175" class="t-small t-mid">workhub</text>
+              <text x="564" y="158" class="t-label t-mid">LXC 102</text>
+              <text x="564" y="175" class="t-small t-mid">cloudhost</text>
+            </g>
+            <g class="t-group">
+              <text x="412" y="238" class="t-title">Delivery platform</text>
+              <rect x="430" y="250" width="176" height="22" rx="3" class="t-node"/>
+              <rect x="430" y="284" width="176" height="22" rx="3" class="t-node"/>
+              <rect x="430" y="318" width="176" height="22" rx="3" class="t-node"/>
+              <rect x="430" y="352" width="176" height="22" rx="3" class="t-node"/>
+              <rect x="430" y="386" width="176" height="22" rx="3" class="t-node"/>
+              <text x="518" y="265" class="t-label t-mid">git push</text>
+              <text x="518" y="299" class="t-label t-mid">GitHub Actions + Trivy</text>
+              <text x="518" y="333" class="t-label t-mid">GHCR</text>
+              <text x="518" y="367" class="t-label t-mid">Argo CD</text>
+              <text x="518" y="401" class="t-label t-mid">kind cluster</text>
+              <path d="M518 272V283" class="t-link t-pipe" marker-end="url(#arr)"/>
+              <path d="M518 306V317" class="t-link t-pipe" marker-end="url(#arr)"/>
+              <path d="M518 340V351" class="t-link t-pipe" marker-end="url(#arr)"/>
+              <path d="M518 374V385" class="t-link t-pipe" marker-end="url(#arr)"/>
+            </g>
+          </svg>
+        </figure>
+        <div class="stage-canvas"></div>
+        <div class="stage-labels" aria-hidden="true"></div>
+        <div class="stage-tip" hidden><p class="tip-title"></p><p class="tip-text"></p></div>
+        <p class="stage-badge" role="status" hidden><span class="badge-time" aria-hidden="true"></span><span class="badge-text"></span></p>
+        <div class="stage-panel" hidden>
+          <p class="panel-title"></p>
+          <p class="panel-text"></p>
+          <a href="#projects">Read the case study<span class="sr"></span></a>
+        </div>
+        <div class="stage-ui" hidden>
+          <div class="views" role="group" aria-label="Camera view">
+            <button type="button" data-view="net" aria-pressed="true">Network lab</button>
+            <button type="button" data-view="lab" aria-pressed="false">Homelab</button>
+            <button type="button" data-view="ci" aria-pressed="false">Delivery</button>
+            <button type="button" data-view="all" aria-pressed="false">All three</button>
+          </div>
+          <button type="button" class="fail" data-fail>Simulate link failure</button>
+        </div>
+      </div>
+      <p class="stage-note"><span class="n-2d">Topology of the three projects below.</span><span class="n-3d">Built in code with three.js. Select a device for details; on desktop, drag to rotate.</span></p>
+    </div>
+  </section>
+
+  <section class="numbers" aria-label="Key numbers">
+    <dl>
+      <div><dt>BFD failover</dt><dd><b>0.7 s</b> <small>vs 170 s without</small></dd></div>
+      <div><dt>Automated tests</dt><dd><b>75</b> <small>0 skipped</small></dd></div>
+      <div><dt>Terraform plan on live LXCs</dt><dd><b>0</b> <small>changes</small></dd></div>
+      <div><dt>SLO alert drill</dt><dd><b>50%</b> <small>injected errors</small></dd></div>
     </dl>
   </section>
 
   <section id="projects" aria-labelledby="h-projects">
-    <h2 id="h-projects">Projects</h2>
+    <div class="section-head">
+      <h2 id="h-projects">Projects</h2>
+      <p>Three projects, built as code, tested and measured. Each one links to its repository and a recorded demo.</p>
+    </div>
 
-    <article class="card">
-      <figure>
-        <img src="img/network-dashboard.webp" width="1500" height="800" alt="Grafana dashboard of the running company network lab: BGP, BFD and OSPF state, interface traffic" loading="lazy" decoding="async">
-      </figure>
-      <div class="body">
-        <h3>Company Network as Code</h3>
+    <article class="case reveal" id="network" aria-labelledby="h-network">
+      <div class="case-text">
+        <h3 id="h-network">Company Network as Code</h3>
         <p class="tags">FRR · BGP/BFD · OSPF · WireGuard · nftables · Containerlab · Ansible · Prometheus</p>
-        <p>HQ, branch and a simulated ISP, built from one YAML file. Python/Jinja2 renders every router and switch config, Ansible applies it, pytest proves it works.</p>
+        <h4>Problem</h4>
+        <p>A small company network (HQ, branch, ISP) where every change is reviewable code, and a clear answer to one question: how long does it take to notice an uplink that stays up but silently drops traffic?</p>
+        <h4>What I built</h4>
+        <p>HQ, branch and a simulated ISP (AS64500, routers isp-pe1 and isp-pe2), built from one YAML file. Python/Jinja2 renders every router and switch config, Ansible applies it, pytest proves it works. The sites talk over a WireGuard tunnel; VLANs separate users, servers and guests.</p>
+        <h4>Decisions and trade-offs</h4>
         <ul>
-          <li><strong>0.7 s</strong> failover to the backup ISP on a silent link failure with BFD; <strong>170 s</strong> without it.</li>
+          <li>BFD on the ISP BGP sessions, so a silent failure is caught in under a second instead of waiting for the BGP hold timer.</li>
+          <li>Both HQ uplinks go to the same simulated ISP. The drill proves uplink failover, not two independent providers.</li>
+          <li>Configs are rendered from data, never edited by hand: the YAML file is the single source of truth.</li>
+        </ul>
+      </div>
+      <div class="case-side">
+        <figure class="case-fig">
+          <img src="img/network-dashboard.webp" width="1500" height="800" alt="Grafana dashboard of the running company network lab: BGP, BFD and OSPF state, interface traffic" loading="lazy" decoding="async">
+          <figcaption>Grafana dashboard of the running lab.</figcaption>
+        </figure>
+        <h4>Results</h4>
+        <ul class="results">
+          <li><strong>0.7 s</strong> failover to the backup uplink on a silent link failure with BFD; <strong>170 s</strong> without it.</li>
           <li><strong>75 tests</strong>, none skipped: 52 against the live lab, 23 offline in CI.</li>
           <li>Idempotent Ansible: wipe the firewall, one run repairs it, the next run reports <code>changed=0</code>.</li>
         </ul>
-        <p class="demo">Demo (31 s, recorded run): ping branch → HQ while the primary ISP link fails silently; BFD switches to the backup ISP in <strong>0.83 s</strong>, 5 of 67 pings lost. <a href="https://github.com/panmanzee/pan-company-network/blob/main/docs/demo/failover.gif">Watch the demo<span class="sr"> for pan-company-network</span> →</a></p>
-        <p class="links"><a href="https://github.com/panmanzee/pan-company-network">Repository<span class="sr"> pan-company-network</span> →</a></p>
+        <p class="demo">Demo (31 s, recorded run): ping branch → HQ while the primary uplink fails silently; BFD switches to the backup uplink in <strong>0.83 s</strong>, 5 of 67 pings lost.</p>
+        <p class="links">
+          <a class="link-btn" href="https://github.com/panmanzee/pan-company-network/blob/main/docs/demo/failover.gif">Watch the demo<span class="sr"> for pan-company-network</span></a>
+          <a class="link-btn" href="https://github.com/panmanzee/pan-company-network">Repository<span class="sr"> pan-company-network</span></a>
+        </p>
       </div>
     </article>
 
-    <article class="card flip">
-      <figure>
-        <img src="img/homelab-dashboard.webp" width="1500" height="844" alt="Grafana dashboard of the live homelab: host uptime, CPU, RAM, disk, temperatures, LXC count and backup age" loading="lazy" decoding="async">
-      </figure>
-      <div class="body">
-        <h3>Homelab IaC</h3>
+    <article class="case reveal" id="homelab" aria-labelledby="h-homelab">
+      <div class="case-text">
+        <h3 id="h-homelab">Homelab IaC</h3>
         <p class="tags">Proxmox VE · Terraform · Ansible · Tailscale · GitHub Actions · Trivy</p>
-        <p>Infrastructure as code for my own Proxmox mini PC. The live containers were imported into Terraform read-only, so production is never changed by accident.</p>
+        <h4>Problem</h4>
+        <p>My own Proxmox mini PC runs services I use every day. I wanted it described as code without any risk to the live containers.</p>
+        <h4>What I built</h4>
+        <p>Infrastructure as code for the mini PC: Terraform for the LXC containers (LXC 101 workhub, LXC 102 cloudhost), Ansible for what runs inside them, GitHub Actions for the checks. The live containers were imported into Terraform read-only, so production is never changed by accident.</p>
+        <h4>Decisions and trade-offs</h4>
         <ul>
-          <li>Imported live LXCs with a read-only <code>PVEAuditor</code> token: plan exits with <strong>0 changes</strong>.</li>
-          <li><code>prevent_destroy</code> in code. Ansible on production runs in <code>--check --diff</code>; the one real apply was the scoped monitoring stack behind the dashboard above.</li>
+          <li>Imported the live LXCs with a read-only <code>PVEAuditor</code> token instead of rebuilding them: safe, but production was imported, not built from code.</li>
+          <li><code>prevent_destroy</code> in code. Ansible on production runs in <code>--check --diff</code>; the one real apply was the scoped monitoring stack behind the dashboard shown here.</li>
+          <li>Local Terraform state with encrypted backups instead of a remote backend: one operator and one node, at the cost of no state locking.</li>
+        </ul>
+      </div>
+      <div class="case-side">
+        <figure class="case-fig">
+          <img src="img/homelab-dashboard.webp" width="1500" height="844" alt="Grafana dashboard of the live homelab: host uptime, CPU, RAM, disk, temperatures, LXC count and backup age" loading="lazy" decoding="async">
+          <figcaption>Grafana dashboard of the live homelab.</figcaption>
+        </figure>
+        <h4>Results</h4>
+        <ul class="results">
+          <li>Terraform plan on the imported live LXCs exits with <strong>0 changes</strong>.</li>
           <li>CI runs <code>terraform test</code>, ansible-lint, container converge tests and Trivy.</li>
         </ul>
-        <p class="demo">Demo (35 s, recorded run): Terraform/tflint/ansible-lint and the test suites passing, then the live Homelab Hub status page. <a href="https://github.com/panmanzee/panhomelab-iac/blob/main/docs/demo/homelab.gif">Watch the demo<span class="sr"> for panhomelab-iac</span> →</a></p>
-        <p class="links"><a href="https://github.com/panmanzee/panhomelab-iac">Repository<span class="sr"> panhomelab-iac</span> →</a></p>
+        <p class="demo">Demo (35 s, recorded run): Terraform/tflint/ansible-lint and the test suites passing, then the live Homelab Hub status page.</p>
+        <p class="links">
+          <a class="link-btn" href="https://github.com/panmanzee/panhomelab-iac/blob/main/docs/demo/homelab.gif">Watch the demo<span class="sr"> for panhomelab-iac</span></a>
+          <a class="link-btn" href="https://github.com/panmanzee/panhomelab-iac">Repository<span class="sr"> panhomelab-iac</span></a>
+        </p>
       </div>
     </article>
 
-    <article class="card">
-      <figure>
-        <img src="img/delivery-dashboard.webp" width="1500" height="985" alt="Grafana dashboard during an incident drill: error ratio rises to 50 percent, the fast-burn alert fires, then clears after rollback" loading="lazy" decoding="async">
-      </figure>
-      <div class="body">
-        <h3>AWS Delivery Platform</h3>
+    <article class="case reveal" id="delivery" aria-labelledby="h-delivery">
+      <div class="case-text">
+        <h3 id="h-delivery">AWS Delivery Platform</h3>
         <p class="tags">GitHub Actions · Trivy · GHCR · Argo CD · kind · Terraform · LocalStack · Prometheus</p>
-        <p>A small API delivered the way a production team would: tested, scanned, pushed to a registry and rolled out by GitOps. (This site uses a simpler path: CI, GHCR, then a polling watcher on Coolify. Not GitOps.)</p>
+        <h4>Problem</h4>
+        <p>Take a small API from a commit to running pods the way a production team would ship it, and show what happens when a release is bad.</p>
+        <h4>What I built</h4>
+        <p>A small API delivered the way a production team would: tested, scanned, pushed to a registry and rolled out by GitOps. CI/CD with a Trivy scan, the image pushed to GHCR, Argo CD rolls it out on kind.</p>
+        <h4>Decisions and trade-offs</h4>
         <ul>
-          <li>CI/CD with Trivy scan, image pushed to GHCR, Argo CD rolls it out on kind.</li>
-          <li>SLO alert drill: a release injects <strong>50% errors</strong>, the burn-rate alert fires, rollback clears it.</li>
-          <li>Terraform VPC, compute and IAM applied against <strong>LocalStack</strong> (no real AWS account; the repo says which parts are emulated).</li>
+          <li>Terraform VPC, compute and IAM applied against <strong>LocalStack</strong>: no real AWS account, and the repo says which parts are emulated.</li>
+          <li>GitOps with Argo CD: the cluster follows Git, so a rollback is a <code>git revert</code>.</li>
+          <li>This site uses a simpler path: CI, GHCR, then a polling watcher on Coolify. Not GitOps.</li>
         </ul>
-        <p class="demo">Demo (40 s, recorded run): Argo CD synced, a 50% error release, the burn-rate alert firing in Grafana, <code>git revert</code> rollback, recovery. <a href="https://github.com/panmanzee/aws-delivery-platform/blob/main/docs/demo/delivery.gif">Watch the demo<span class="sr"> for aws-delivery-platform</span> →</a></p>
-        <p class="links"><a href="https://github.com/panmanzee/aws-delivery-platform">Repository<span class="sr"> aws-delivery-platform</span> →</a></p>
+      </div>
+      <div class="case-side">
+        <figure class="case-fig">
+          <img src="img/delivery-dashboard.webp" width="1500" height="985" alt="Grafana dashboard during an incident drill: error ratio rises to 50 percent, the fast-burn alert fires, then clears after rollback" loading="lazy" decoding="async">
+          <figcaption>Incident drill: the error ratio rises to 50%, the alert fires, then clears after rollback.</figcaption>
+        </figure>
+        <h4>Results</h4>
+        <ul class="results">
+          <li>SLO alert drill: a release injects <strong>50% errors</strong>, the burn-rate alert fires, rollback clears it.</li>
+          <li>Every image is scanned with Trivy in CI, then pushed to GHCR and rolled out by Argo CD on kind.</li>
+        </ul>
+        <p class="demo">Demo (40 s, recorded run): Argo CD synced, a 50% error release, the burn-rate alert firing in Grafana, <code>git revert</code> rollback, recovery.</p>
+        <p class="links">
+          <a class="link-btn" href="https://github.com/panmanzee/aws-delivery-platform/blob/main/docs/demo/delivery.gif">Watch the demo<span class="sr"> for aws-delivery-platform</span></a>
+          <a class="link-btn" href="https://github.com/panmanzee/aws-delivery-platform">Repository<span class="sr"> aws-delivery-platform</span></a>
+        </p>
       </div>
     </article>
   </section>
 
-  <section id="skills" aria-labelledby="h-skills">
+  <section id="skills" class="reveal" aria-labelledby="h-skills">
     <h2 id="h-skills">Skills</h2>
-    <h3>Networking</h3>
-    <ul class="chips">
-      <li>BGP</li><li>BFD</li><li>OSPF</li><li>VLAN / 802.1Q</li><li>WireGuard VPN</li><li>NAT</li><li>DHCP / DNS</li><li>nftables firewall</li><li>FRRouting</li><li>Containerlab</li>
-    </ul>
-    <h3>Cloud, DevOps &amp; programming</h3>
-    <ul class="chips">
-      <li>Linux</li><li>Docker</li><li>Proxmox</li><li>Kubernetes (kind)</li><li>Argo CD</li>
-      <li>Terraform</li><li>Ansible</li><li>GitHub Actions</li><li>Trivy</li>
-      <li>Prometheus</li><li>Grafana</li><li>Alertmanager</li>
-      <li>Python</li><li>pytest</li><li>Bash</li><li>AWS (LocalStack)</li>
-    </ul>
+    <div class="skill-groups">
+      <div>
+        <h3>Networking</h3>
+        <ul class="chips">
+          <li>BGP</li><li>BFD</li><li>OSPF</li><li>VLAN / 802.1Q</li><li>WireGuard VPN</li><li>NAT</li><li>DHCP / DNS</li><li>nftables firewall</li><li>FRRouting</li><li>Containerlab</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Cloud, DevOps &amp; programming</h3>
+        <ul class="chips">
+          <li>Linux</li><li>Docker</li><li>Proxmox</li><li>Kubernetes (kind)</li><li>Argo CD</li>
+          <li>Terraform</li><li>Ansible</li><li>GitHub Actions</li><li>Trivy</li>
+          <li>Prometheus</li><li>Grafana</li><li>Alertmanager</li>
+          <li>Python</li><li>pytest</li><li>Bash</li><li>AWS (LocalStack)</li>
+        </ul>
+      </div>
+    </div>
   </section>
 
-  <section id="contact" aria-labelledby="h-contact">
+  <section id="about" class="reveal" aria-labelledby="h-about">
+    <h2 id="h-about">About</h2>
+    <div class="about-text">
+      <p>I am a third-year Computer Engineering student at KMITL. I build networks and platforms as code, then break them on purpose and measure what happens.</p>
+      <p>Each project above has a repository with its tests, a recorded demo and notes on what is real and what is simulated.</p>
+    </div>
+  </section>
+
+  <section id="contact" class="reveal" aria-labelledby="h-contact">
     <h2 id="h-contact">Contact</h2>
     <p>Looking for an internship in network, cloud or DevOps engineering.</p>
-    <p><strong>Internship: March-April 2027, Bangkok</strong></p>
+    <p class="when"><strong>Internship: March-April 2027, Bangkok</strong></p>
     <ul class="contact">
       <li><span>Email</span><a href="mailto:kowpan2549z&#64;gmail.com">kowpan2549z&#64;gmail.com</a></li>
       <li><span>GitHub</span><a href="https://github.com/panmanzee">github.com/panmanzee</a></li>
@@ -133,7 +310,7 @@
   </section>
 </main>
 <footer>
-  <p>Static page, served by nginx on my own Coolify host. Built by GitHub Actions → Trivy → GHCR; a timer on Coolify polls the registry and deploys new images. <a href="https://github.com/panmanzee/portfolio">Source</a></p>
+  <p>Static page, served by nginx on my own Coolify host. Built by GitHub Actions → Trivy → GHCR; a timer on Coolify polls the registry and deploys new images. The 3D scene is built from code with three.js (MIT licence). <a href="https://github.com/panmanzee/portfolio">Source</a></p>
 </footer>
 </body>
 </html>
