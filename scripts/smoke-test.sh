@@ -12,7 +12,7 @@ echo "$h" | head -1 | grep -q 200
 for k in content-security-policy x-content-type-options x-frame-options referrer-policy strict-transport-security; do
   echo "$h" | grep -qi "^$k:" || { echo "missing header $k"; exit 1; }
 done
-echo "$h" | grep -q 'Pongpanot Sribenjalux'
+echo "$h" | grep -q 'Pongpanot Sribenjaluk'
 for p in style.css img/network-dashboard.webp img/delivery-dashboard.webp img/homelab-dashboard.webp favicon.svg img/og.jpg; do
   [ "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:18080/$p)" = 200 ] || { echo "bad $p"; exit 1; }
 done

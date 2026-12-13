@@ -2,7 +2,7 @@
 
 ![ci](https://github.com/panmanzee/portfolio/actions/workflows/ci.yml/badge.svg)
 
-One-page portfolio of Pongpanot Sribenjalux (Network, Cloud & DevOps): https://portfolio.pandeploy.dev
+One-page portfolio of Pongpanot Sribenjaluk (Network, Cloud & DevOps): https://portfolio.pandeploy.dev
 
 Plain static HTML and CSS, no framework, no JavaScript, no external fonts or requests. It is served by nginx (unprivileged, port 8080) and shipped the same way as [aws-delivery-platform](https://github.com/panmanzee/aws-delivery-platform): build, scan, push to GHCR, then the platform pulls the image.
 
