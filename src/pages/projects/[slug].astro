@@ -1,0 +1,67 @@
+---
+import Base from '../../layouts/Base.astro';
+import NetworkDiagram from '../../components/diagrams/NetworkDiagram.astro';
+import HomelabDiagram from '../../components/diagrams/HomelabDiagram.astro';
+import DeliveryDiagram from '../../components/diagrams/DeliveryDiagram.astro';
+import { projects } from '../../data/projects';
+import '../../styles/project.css';
+
+export function getStaticPaths() {
+  return projects.map((p, i) => ({
+    params: { slug: p.slug },
+    props: { p, prev: projects[(i + projects.length - 1) % projects.length], next: projects[(i + 1) % projects.length], n: i + 1 },
+  }));
+}
+const { p, prev, next, n } = Astro.props;
+const Diagram = { network: NetworkDiagram, homelab: HomelabDiagram, delivery: DeliveryDiagram }[p.diagram];
+---
+<Base
+  title={`${p.title} · Pongpanot Sribenjaluk`}
+  description={p.short}
+  current="projects"
+  path={`/projects/${p.slug}/`}
+>
+  <main id="main" class="proj" tabindex="-1">
+    <article aria-labelledby="h-title">
+      <p class="crumb"><a href="/projects/">Projects</a> / 0{n}</p>
+      <header class="proj-head">
+        <h1 id="h-title">{p.title}</h1>
+        <p class="tags">{p.tags}</p>
+      </header>
+
+      <div class="proj-grid">
+        <div class="proj-text">
+          <h2>Problem</h2>
+          <p>{p.problem}</p>
+          <h2>What I built</h2>
+          <p>{p.built}</p>
+          <h2>Decisions and trade-offs</h2>
+          <ul>{p.decisions.map((d) => <li set:html={d} />)}</ul>
+        </div>
+        <aside class="proj-side">
+          <figure class="diagram-fig"><Diagram /></figure>
+          <h2>Results</h2>
+          <ul class="results">{p.results.map((r) => <li set:html={r} />)}</ul>
+        </aside>
+      </div>
+
+      <figure class="shot">
+        <img src={p.fig.src} width={p.fig.width} height={p.fig.height} alt={p.fig.alt} loading="lazy" decoding="async" />
+        <figcaption>{p.fig.caption}</figcaption>
+      </figure>
+
+      <p class="demo" set:html={p.demo} />
+      <p class="links">
+        <a class="btn primary" href={p.demoLink.href}>Watch the demo<span class="sr"> for {p.demoLink.label}</span></a>
+        <a class="btn" href={p.repo.href}>Repository<span class="sr"> {p.repo.label}</span></a>
+      </p>
+
+      <nav class="pager" aria-label="Other projects">
+        <a href={`/projects/${prev.slug}/`}><small>Previous</small>{prev.title}</a>
+        <a class="all" href="/projects/"><small>All</small>Project room</a>
+        <a href={`/projects/${next.slug}/`}><small>Next</small>{next.title}</a>
+      </nav>
+    </article>
+    <footer class="foot"><p>Static page, served by nginx on my own Coolify host. Built with Astro, React Three Fiber and GSAP. <a href="https://github.com/panmanzee/portfolio">Source</a></p></footer>
+  </main>
+</Base>

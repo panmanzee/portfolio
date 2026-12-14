@@ -1,0 +1,65 @@
+---
+import '@fontsource/cormorant-garamond/latin-500.css';
+import '@fontsource/cormorant-garamond/latin-600.css';
+import '@fontsource/cormorant-garamond/latin-500-italic.css';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-500.css';
+import '@fontsource/inter/latin-600.css';
+import '@fontsource/jetbrains-mono/latin-400.css';
+import '@fontsource/jetbrains-mono/latin-500.css';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  theme?: 'paper' | 'room';
+  current?: 'home' | 'projects' | 'contact';
+  path: string;
+}
+const { title, description, theme = 'paper', current, path } = Astro.props;
+const canonical = new URL(path, 'https://portfolio.pandeploy.dev').href;
+const nav = [
+  { id: 'home', label: 'Home', href: '/' },
+  { id: 'projects', label: 'Projects', href: '/projects/' },
+  { id: 'contact', label: 'Contact', href: '/#contact' },
+];
+---
+<!doctype html>
+<html lang="en" data-theme={theme}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="theme-color" content={theme === 'room' ? '#3b2431' : '#efe8d8'} />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:site_name" content="Pongpanot Sribenjaluk" />
+  <meta property="og:image" content="https://portfolio.pandeploy.dev/img/og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="top">
+    <nav aria-label="Main">
+      <a class="brand" href="/" aria-label="Pongpanot Sribenjaluk, home"><span class="seal" aria-hidden="true">PS</span><span class="brand-name">Pongpanot Sribenjaluk</span></a>
+      <div class="top-links">
+        <ul>
+          {nav.map((n) => (
+            <li><a href={n.href} aria-current={current === n.id ? 'page' : undefined}>{n.label}</a></li>
+          ))}
+        </ul>
+        <button type="button" id="motion-toggle" class="motion-toggle" aria-pressed="false">Skip animations</button>
+      </div>
+    </nav>
+  </header>
+  <slot />
+  <script>
+    import '../client/motion';
+  </script>
+</body>
+</html>

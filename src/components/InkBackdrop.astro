@@ -1,0 +1,44 @@
+---
+// Static ink-wash backdrop: shown before the WebGL scene loads and when WebGL is unavailable.
+const W = 1600, H = 900;
+let s = 7;
+const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+function ridge(base: number, amp: number, steps: number) {
+  const pts: [number, number][] = [];
+  let y = base;
+  for (let i = 0; i <= steps; i++) {
+    const x = (i / steps) * W;
+    y = base - amp * (0.35 + 0.65 * Math.abs(Math.sin(i * 0.9 + rnd() * 2))) * (0.5 + rnd() * 0.7);
+    pts.push([x, y]);
+  }
+  let d = `M0 ${H} L${pts[0][0]} ${pts[0][1].toFixed(0)}`;
+  for (let i = 1; i < pts.length; i++) {
+    const [px, py] = pts[i - 1], [x, y2] = pts[i];
+    d += ` Q${((px + x) / 2).toFixed(0)} ${Math.min(py, y2) - 18 * rnd()} ${x.toFixed(0)} ${y2.toFixed(0)}`;
+  }
+  return d + ` L${W} ${H} Z`;
+}
+const layers = [
+  { d: ridge(470, 150, 9), fill: '#cfd2c9', op: 0.9 },
+  { d: ridge(560, 190, 10), fill: '#aeb4ad', op: 0.9 },
+  { d: ridge(650, 200, 8), fill: '#858c87', op: 0.92 },
+  { d: ridge(740, 150, 9), fill: '#4f5553', op: 0.95 },
+  { d: ridge(830, 110, 7), fill: '#26241f', op: 1 },
+];
+---
+<div class="ink-bg" aria-hidden="true">
+  <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMax slice" focusable="false">
+    <defs>
+      <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#efe8d8" stop-opacity="0" />
+        <stop offset="1" stop-color="#efe8d8" stop-opacity="0.9" />
+      </linearGradient>
+    </defs>
+    {layers.map((l, i) => (
+      <>
+        <path d={l.d} fill={l.fill} fill-opacity={l.op} />
+        <rect x="0" y={400 + i * 90} width={W} height="140" fill="url(#mist)" />
+      </>
+    ))}
+  </svg>
+</div>

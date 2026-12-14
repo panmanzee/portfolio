@@ -13,9 +13,15 @@ for k in content-security-policy x-content-type-options x-frame-options referrer
   echo "$h" | grep -qi "^$k:" || { echo "missing header $k"; exit 1; }
 done
 echo "$h" | grep -q 'Pongpanot Sribenjaluk'
-for p in style.css img/network-dashboard.webp img/delivery-dashboard.webp img/homelab-dashboard.webp favicon.svg img/og.jpg; do
+for p in projects/ projects/company-network/ projects/homelab/ projects/delivery-platform/ \
+  img/network-dashboard.webp img/delivery-dashboard.webp img/homelab-dashboard.webp favicon.svg img/og.jpg; do
   [ "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:18080/$p)" = 200 ] || { echo "bad $p"; exit 1; }
 done
+r=$(curl -si http://127.0.0.1:18080/projects)
+echo "$r" | head -1 | grep -qE '^HTTP/[0-9.]+ 30[1278]([[:space:]]|$)' || { echo "expected redirect for /projects"; exit 1; }
+loc=$(echo "$r" | grep -i '^location:' | tr -d '\r' || true)
+[ -n "$loc" ] || { echo "missing Location header for /projects"; exit 1; }
+if echo "$loc" | grep -q ':8080'; then echo "redirect leaked :8080: $loc"; exit 1; fi
 hz=$(curl -si http://127.0.0.1:18080/healthz)
 echo "$hz" | grep -ci "^content-type:" | grep -qx 1 || { echo "healthz content-type not exactly once"; exit 1; }
 echo "$hz" | grep -qi "^x-content-type-options:" || { echo "healthz lost security headers"; exit 1; }

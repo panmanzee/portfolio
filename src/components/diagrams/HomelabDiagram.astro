@@ -1,0 +1,25 @@
+---
+const id = "homelabdiagram";
+---
+<svg class="diagram" viewBox="405 12 225 210" role="img" aria-labelledby={id + "-t"}>
+  <title id={id + "-t"}>Homelab: a Proxmox VE mini PC running LXC 101 workhub and LXC 102 cloudhost, managed by Terraform and Ansible from the panhomelab-iac repository, reachable through a tunnel from pandeploy.dev.</title>
+  <defs><marker id={id + "-arr"} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 8 4 0 8z" class="t-arrow"/></marker></defs>
+  <g>
+              <text x="412" y="26" class="t-title">Homelab</text>
+              <rect x="420" y="44" width="106" height="24" rx="3" class="t-node"/>
+              <text x="473" y="60" class="t-label t-mid">panhomelab-iac</text>
+              <path d="M473 68V104" class="t-link t-iac" marker-end={`url(#${id}-arr)`}/>
+              <text x="482" y="90" class="t-small">Terraform · Ansible</text>
+              <circle cx="596" cy="64" r="14" class="t-node"/>
+              <text x="596" y="40" class="t-small t-mid">pandeploy.dev</text>
+              <path d="M598 134V79" class="t-link t-tunnel"/>
+              <rect x="420" y="106" width="196" height="96" rx="8" class="t-box"/>
+              <text x="430" y="124" class="t-label">Proxmox VE mini PC</text>
+              <rect x="430" y="134" width="84" height="56" rx="3" class="t-node"/>
+              <rect x="522" y="134" width="84" height="56" rx="3" class="t-node"/>
+              <text x="472" y="158" class="t-label t-mid">LXC 101</text>
+              <text x="472" y="175" class="t-small t-mid">workhub</text>
+              <text x="564" y="158" class="t-label t-mid">LXC 102</text>
+              <text x="564" y="175" class="t-small t-mid">cloudhost</text>
+            </g>
+</svg>

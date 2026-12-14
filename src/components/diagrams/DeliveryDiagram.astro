@@ -1,0 +1,24 @@
+---
+const id = "deliverydiagram";
+---
+<svg class="diagram" viewBox="405 224 215 195" role="img" aria-labelledby={id + "-t"}>
+  <title id={id + "-t"}>Delivery platform pipeline: git push, GitHub Actions with Trivy, GHCR, Argo CD, kind cluster.</title>
+  <defs><marker id={id + "-arr"} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 8 4 0 8z" class="t-arrow"/></marker></defs>
+  <g>
+              <text x="412" y="238" class="t-title">Delivery platform</text>
+              <rect x="430" y="250" width="176" height="22" rx="3" class="t-node"/>
+              <rect x="430" y="284" width="176" height="22" rx="3" class="t-node"/>
+              <rect x="430" y="318" width="176" height="22" rx="3" class="t-node"/>
+              <rect x="430" y="352" width="176" height="22" rx="3" class="t-node"/>
+              <rect x="430" y="386" width="176" height="22" rx="3" class="t-node"/>
+              <text x="518" y="265" class="t-label t-mid">git push</text>
+              <text x="518" y="299" class="t-label t-mid">GitHub Actions + Trivy</text>
+              <text x="518" y="333" class="t-label t-mid">GHCR</text>
+              <text x="518" y="367" class="t-label t-mid">Argo CD</text>
+              <text x="518" y="401" class="t-label t-mid">kind cluster</text>
+              <path d="M518 272V283" class="t-link t-pipe" marker-end={`url(#${id}-arr)`}/>
+              <path d="M518 306V317" class="t-link t-pipe" marker-end={`url(#${id}-arr)`}/>
+              <path d="M518 340V351" class="t-link t-pipe" marker-end={`url(#${id}-arr)`}/>
+              <path d="M518 374V385" class="t-link t-pipe" marker-end={`url(#${id}-arr)`}/>
+            </g>
+</svg>

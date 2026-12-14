@@ -5,3 +5,7 @@
 *id_ed25519*
 *vault_pass*
 node_modules/
+dist/
+.astro/
+shots/
+test-results/

@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import { projects } from '../../data/projects';
+import '../../styles/hub.css';
+---
+<Base
+  title="Projects · Pongpanot Sribenjaluk"
+  description="Three projects built as code, tested and measured: a BGP/BFD company network lab, a Proxmox homelab as code and a CI/CD delivery platform."
+  theme="room"
+  current="projects"
+  path="/projects/"
+>
+  <div class="hub-bg" aria-hidden="true"></div>
+  <div id="hub-canvas" class="hub-canvas" aria-hidden="true"></div>
+  <main id="main" class="hub" tabindex="-1">
+    <section class="hub-panel" aria-labelledby="h-projects">
+      <p class="eyebrow">Projects</p>
+      <h1 id="h-projects">Three projects, built as code, tested and measured.</h1>
+      <p class="intro">Each one links to its repository and a recorded demo. In the room behind: the router and switch are the network lab, the rack is the homelab, the cloud is the delivery platform. Click one, or pick from the list.</p>
+      <ol class="hub-list">
+        {projects.map((p, i) => (
+          <li data-slug={p.slug} data-title={p.title}>
+            <a href={`/projects/${p.slug}/`}>
+              <span class="n">0{i + 1}</span>
+              <span class="b"><strong>{p.title}</strong><small>{p.keyNumber.value} · {p.keyNumber.label}</small></span>
+              <span class="go" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </section>
+    <p id="hub-cap" class="hub-cap" aria-hidden="true"></p>
+  </main>
+  <script>
+    import '../../client/hub';
+  </script>
+</Base>

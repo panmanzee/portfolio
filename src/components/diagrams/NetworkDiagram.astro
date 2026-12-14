@@ -1,0 +1,43 @@
+---
+const id = "networkdiagram";
+---
+<svg class="diagram" viewBox="0 0 380 400" role="img" aria-labelledby={id + "-t"}>
+  <title id={id + "-t"}>Topology of the company network lab: HQ edge and branch edge routers, a simulated ISP (AS64500) with routers isp-pe1 and isp-pe2, a primary and a backup uplink from HQ to the same ISP, a WireGuard tunnel between the sites and VLAN switches.</title>
+  <defs><marker id={id + "-arr"} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 8 4 0 8z" class="t-arrow"/></marker></defs>
+  <g>
+              <text x="20" y="26" class="t-title">Company network lab</text>
+              <ellipse cx="200" cy="70" rx="90" ry="26" class="t-cloud"/>
+              <text x="200" y="74" class="t-label t-mid">ISP AS64500 (simulated)</text>
+              <path d="M168 95 142 117M232 95 258 117" class="t-link t-dim"/>
+              <path d="M153 130H247" class="t-link t-dim"/>
+              <path d="M140 143 86 209" class="t-link t-primary"/>
+              <path d="M260 143 92 213" class="t-link t-backup"/>
+              <path d="M260 143 314 209" class="t-link t-primary"/>
+              <path d="M93 226Q200 300 307 226" class="t-link t-wg"/>
+              <circle cx="140" cy="130" r="13" class="t-node"/>
+              <circle cx="260" cy="130" r="13" class="t-node"/>
+              <circle cx="80" cy="220" r="13" class="t-node"/>
+              <circle cx="320" cy="220" r="13" class="t-node"/>
+              <text x="122" y="134" class="t-label t-end">isp-pe1</text>
+              <text x="278" y="134" class="t-label">isp-pe2</text>
+              <text x="62" y="224" class="t-label t-end">hq-edge</text>
+              <text x="338" y="224" class="t-label">br-edge</text>
+              <text x="104" y="166" class="t-small t-end">primary uplink</text>
+              <text x="180" y="196" class="t-small">backup uplink</text>
+              <text x="200" y="282" class="t-small t-mid t-wgtext">WireGuard + OSPF</text>
+              <path d="M80 233V300M320 233V300" class="t-link t-trunk"/>
+              <rect x="40" y="300" width="80" height="20" rx="3" class="t-node"/>
+              <rect x="280" y="300" width="80" height="20" rx="3" class="t-node"/>
+              <text x="80" y="314" class="t-label t-mid">hq-sw</text>
+              <text x="320" y="314" class="t-label t-mid">br-sw</text>
+              <path d="M60 320 45 346M80 320V346M100 320 115 346" class="t-link t-trunk"/>
+              <path d="M308 320 300 346M332 320 340 346" class="t-link t-trunk"/>
+              <rect x="34" y="346" width="22" height="16" rx="2" class="t-host t-v10"/>
+              <rect x="69" y="346" width="22" height="16" rx="2" class="t-host t-v20"/>
+              <rect x="104" y="346" width="22" height="16" rx="2" class="t-host t-v30"/>
+              <rect x="289" y="346" width="22" height="16" rx="2" class="t-host t-v10"/>
+              <rect x="329" y="346" width="22" height="16" rx="2" class="t-host t-v30"/>
+              <text x="80" y="382" class="t-small t-mid">VLAN 10 · 20 · 30</text>
+              <text x="320" y="382" class="t-small t-mid">VLAN 10 · 30</text>
+            </g>
+</svg>

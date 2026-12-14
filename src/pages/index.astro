@@ -1,0 +1,149 @@
+---
+import Base from '../layouts/Base.astro';
+import InkBackdrop from '../components/InkBackdrop.astro';
+import { projects, links, skills } from '../data/projects';
+import '../styles/home.css';
+
+const slides = [
+  ['hello', 'Hello'],
+  ['about', 'Who I am'],
+  ['study', 'Study'],
+  ['homelab', 'Homelab for fun'],
+  ['skills', 'Skills'],
+  ['into', "What I'm into"],
+  ['projects', 'Projects'],
+  ['contact', 'Contact'],
+];
+---
+<Base
+  title="Pongpanot Sribenjaluk (Pan) · Computer Engineering student at KMITL"
+  description="Pan: year-3 Computer Engineering student at KMITL. I build networks and platforms as code, then break them on purpose and measure what happens. Homelab, networking, and three projects."
+  current="home"
+  path="/"
+>
+  <InkBackdrop />
+  <div id="ink-canvas" class="ink-canvas" aria-hidden="true"></div>
+  <div class="paper-wash" aria-hidden="true"></div>
+
+  <main id="main" tabindex="-1">
+    <div id="deck" class="deck">
+      <section class="slide" id="hello" data-title="Hello" aria-labelledby="h-hello">
+        <div class="slide-in">
+          <p class="eyebrow">Hello, I am Pan</p>
+          <h1 id="h-hello">Pongpanot<br />Sribenjaluk</h1>
+          <p class="role">Computer Engineering student, KMITL · Network / Cloud / DevOps</p>
+          <p class="lead">Year 3. I build networks and platforms as code, then break them on purpose and measure what happens.</p>
+          <p class="cta"><a class="btn primary" href="/projects/">View projects</a><a class="btn" href={links.linkedin}>LinkedIn</a></p>
+          <p class="hint" aria-hidden="true"><span class="hint-line"></span>Scroll, swipe or press the down arrow key</p>
+        </div>
+      </section>
+
+      <section class="slide" id="about" data-title="Who I am" aria-labelledby="h-about">
+        <div class="slide-in">
+          <p class="eyebrow">Who I am</p>
+          <h2 id="h-about">I build it as code, then I try to break it.</h2>
+          <p>I am a third-year Computer Engineering student at KMITL. I build networks and platforms as code, then break them on purpose and measure what happens.</p>
+          <p>Each project has a repository with its tests, a recorded demo and notes on what is real and what is simulated.</p>
+          <p class="note">Looking for a network, cloud or DevOps internship: <strong>March-April 2027, Bangkok</strong>.</p>
+        </div>
+      </section>
+
+      <section class="slide" id="study" data-title="Study" aria-labelledby="h-study">
+        <div class="slide-in">
+          <p class="eyebrow">Study</p>
+          <h2 id="h-study">Computer Engineering at KMITL</h2>
+          <dl class="facts">
+            <div><dt>Degree</dt><dd>Computer Engineering</dd></div>
+            <div><dt>University</dt><dd>KMITL</dd></div>
+            <div><dt>Year</dt><dd>3</dd></div>
+          </dl>
+          <p>The three projects on this site are my hands-on work: a BGP/BFD network lab, a Proxmox homelab as code and a CI/CD delivery platform.</p>
+        </div>
+      </section>
+
+      <section class="slide" id="homelab" data-title="Homelab for fun" aria-labelledby="h-homelab">
+        <div class="slide-in">
+          <p class="eyebrow">Homelab, for fun</p>
+          <h2 id="h-homelab">A small Proxmox box I use every day</h2>
+          <p>My own Proxmox mini PC runs services I use every day: LXC 101 <em>workhub</em> and LXC 102 <em>cloudhost</em>. I describe it as code with Terraform and Ansible, and the live containers were imported read-only, so production is never changed by accident.</p>
+          <p class="tags">Proxmox VE · Terraform · Ansible · Tailscale · GitHub Actions · Trivy</p>
+          <p><a href="/projects/homelab/">Read the Homelab IaC write-up</a></p>
+        </div>
+      </section>
+
+      <section class="slide" id="skills" data-title="Skills" aria-labelledby="h-skills">
+        <div class="slide-in wide">
+          <p class="eyebrow">Skills</p>
+          <h2 id="h-skills">What I work with</h2>
+          <div class="skill-groups">
+            <div>
+              <h3>Networking</h3>
+              <ul class="chips">{skills.networking.map((s) => <li>{s}</li>)}</ul>
+            </div>
+            <div>
+              <h3>Cloud, DevOps &amp; programming</h3>
+              <ul class="chips">{skills.cloud.map((s) => <li>{s}</li>)}</ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="into" data-title="What I'm into" aria-labelledby="h-into">
+        <div class="slide-in">
+          <p class="eyebrow">What I'm into</p>
+          <h2 id="h-into">Homelab and networking, for now</h2>
+          <p><strong>Homelab.</strong> Running services I use every day on my own hardware, described as code.</p>
+          <p><strong>Networking.</strong> BGP, BFD, OSPF, WireGuard and VLANs, and cutting a link on purpose to see how fast the network notices: 0.7 s with BFD, 170 s without it.</p>
+        </div>
+      </section>
+
+      <section class="slide" id="projects" data-title="Projects" aria-labelledby="h-projects">
+        <div class="slide-in wide">
+          <p class="eyebrow">Projects</p>
+          <h2 id="h-projects">Three projects, built as code, tested and measured</h2>
+          <ol class="teaser">
+            {projects.map((p) => (
+              <li>
+                <a href={`/projects/${p.slug}/`}>
+                  <span class="t-num">{p.keyNumber.value}</span>
+                  <span class="t-body"><strong>{p.title}</strong><small>{p.keyNumber.label}</small></span>
+                </a>
+              </li>
+            ))}
+          </ol>
+          <p class="cta"><a class="btn primary" href="/projects/">Open the project room</a></p>
+        </div>
+      </section>
+
+      <section class="slide" id="contact" data-title="Contact" aria-labelledby="h-contact">
+        <div class="slide-in">
+          <p class="eyebrow">Contact</p>
+          <h2 id="h-contact">Let's talk</h2>
+          <p>Looking for an internship in network, cloud or DevOps engineering.</p>
+          <p class="when">Internship: March-April 2027, Bangkok</p>
+          <ul class="contact">
+            <li><span>Email</span><a href={`mailto:${links.email}`}>{links.email}</a></li>
+            <li><span>GitHub</span><a href={links.github}>github.com/panmanzee</a></li>
+            <li><span>LinkedIn</span><a href={links.linkedin}>linkedin.com/in/pongpanot-sribenjaluk-802346413</a></li>
+          </ul>
+          <p class="fine">Static page on my own Coolify host, built with Astro, React Three Fiber and GSAP. <a href={links.source}>Source</a></p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="brush" class="brush" aria-hidden="true"></div>
+  <nav class="dots" aria-label="Slides" id="dots">
+    <ol>
+      {slides.map(([id, label], i) => (
+        <li><a href={`#${id}`} aria-label={`Slide ${i + 1} of ${slides.length}: ${label}`}><span class="dot-label">{label}</span></a></li>
+      ))}
+    </ol>
+  </nav>
+  <p class="counter" id="counter" aria-hidden="true"><b>1</b> / {slides.length}</p>
+  <p class="sr" id="live" role="status" aria-live="polite"></p>
+
+  <script>
+    import '../client/home';
+  </script>
+</Base>
