@@ -13,7 +13,7 @@ interface Props {
   title: string;
   description: string;
   theme?: 'paper' | 'room';
-  current?: 'home' | 'projects' | 'contact';
+  current?: 'home' | 'projects' | 'lab' | 'cli' | 'contact';
   path: string;
 }
 const { title, description, theme = 'paper', current, path } = Astro.props;
@@ -21,6 +21,7 @@ const canonical = new URL(path, 'https://portfolio.pandeploy.dev').href;
 const nav = [
   { id: 'home', label: 'Home', href: '/' },
   { id: 'projects', label: 'Projects', href: '/projects/' },
+  { id: 'lab', label: 'Homelab', href: '/lab/' },
   { id: 'contact', label: 'Contact', href: '/#contact' },
 ];
 ---

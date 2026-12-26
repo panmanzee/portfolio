@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/project.css';
+import '../styles/lab.css';
+const quick = ['whoami', 'ls', 'cat homelab', 'lab', 'why edge', 'contact'];
+---
+<Base
+  title="Terminal · Pongpanot Sribenjaluk"
+  description="The portfolio as a small terminal: list projects, read summaries and ask why each part of the homelab is built the way it is."
+  current="cli"
+  path="/cli/"
+>
+  <main id="main" class="proj cli" tabindex="-1">
+    <header class="proj-head">
+      <h1>Terminal view</h1>
+      <p class="lab-intro">The same site as a shell. Tab completes, the arrow keys go through history.</p>
+    </header>
+    <section class="term" aria-label="Terminal">
+      <div id="cli-out" class="term-out" role="log" aria-live="polite"></div>
+      <form id="cli-form" class="term-row">
+        <label for="cli-in" class="term-ps">pan@pandeploy:~$</label>
+        <input id="cli-in" name="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" />
+      </form>
+    </section>
+    <div class="term-quick" role="group" aria-label="Quick commands">
+      {quick.map((q) => <button type="button" class="btn" data-cmd={q}>{q}</button>)}
+    </div>
+    <noscript><p>The terminal needs JavaScript. The <a href="/projects/">project pages</a> and <a href="/lab/">homelab map</a> work without it.</p></noscript>
+  </main>
+  <script>
+    import '../client/cli';
+  </script>
+</Base>

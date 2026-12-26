@@ -54,6 +54,7 @@ const Diagram = { network: NetworkDiagram, homelab: HomelabDiagram, delivery: De
       <p class="links">
         <a class="btn primary" href={p.demoLink.href}>Watch the demo<span class="sr"> for {p.demoLink.label}</span></a>
         <a class="btn" href={p.repo.href}>Repository<span class="sr"> {p.repo.label}</span></a>
+        {p.slug === 'homelab' && <a class="btn" href="/lab/">Explore the map</a>}
       </p>
 
       <nav class="pager" aria-label="Other projects">
