@@ -9,3 +9,5 @@ dist/
 .astro/
 shots/
 test-results/
+deploy-out/
+evidence/

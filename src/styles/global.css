@@ -3,7 +3,7 @@
   --paper-2: #e5dcc6;
   --ink: #1c1a18;
   --ink-soft: #4a453e;
-  --ink-faint: #756e62;
+  --ink-faint: #6b6458; /* 4.8:1 on paper (axe: #756e62 was 4.1:1) */
   --seal: #b3321f;
   --line: rgba(28, 26, 24, 0.2);
   --link: #8f2616;

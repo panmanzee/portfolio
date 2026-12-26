@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/project.css';
+import '../styles/lab.css';
+---
+<Base
+  title="Page not found · Pongpanot Sribenjaluk"
+  description="This page does not exist. Links to the projects, the homelab map and the terminal view."
+  path="/404.html"
+>
+  <main id="main" class="proj" tabindex="-1">
+    <header class="proj-head">
+      <h1>404: no route to that page.</h1>
+      <p class="lab-intro">The link may be old, or the address has a typo. These pages do exist:</p>
+    </header>
+    <nav class="links" aria-label="Pages that exist">
+      <a class="btn primary" href="/">Home</a>
+      <a class="btn" href="/projects/">Projects</a>
+      <a class="btn" href="/lab/">Homelab map</a>
+      <a class="btn" href="/cli/">Terminal view</a>
+    </nav>
+  </main>
+</Base>

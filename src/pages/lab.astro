@@ -1,0 +1,82 @@
+---
+import Base from '../layouts/Base.astro';
+import { nodes, boxes, edges, traces, builds, edgePath } from '../data/lab';
+import '../styles/project.css';
+import '../styles/lab.css';
+const first = nodes[0];
+---
+<Base
+  title="Homelab map · Pongpanot Sribenjaluk"
+  description="How pandeploy.dev is served from one Proxmox mini PC: Cloudflare tunnel, Traefik, Coolify, two LXC containers, and the CI path that ships each change."
+  current="lab"
+  path="/lab/"
+>
+  <main id="main" class="proj lab" tabindex="-1">
+    <header class="proj-head">
+      <h1>The box behind pandeploy.dev</h1>
+      <p class="lab-intro">Every page on pandeploy.dev, this one included, comes from one mini PC at home. Pick a path to follow a request through it, or select any part of the map to see what it does and why it is there.</p>
+    </header>
+
+    <div class="lab-grid">
+      <figure class="lab-fig">
+        <div class="lab-traces" role="group" aria-label="Follow a path">
+          {traces.map((t) => <button type="button" class="btn" data-trace={t.id} aria-pressed="false">{t.label}</button>)}
+        </div>
+        <div class="lab-scroll">
+          <svg class="lab-map" viewBox="0 0 800 460" aria-labelledby="lab-t">
+            <title id="lab-t">Map of the homelab. Visitors reach Cloudflare, which sends requests down a tunnel to Traefik on the app platform container. Traefik routes to the portfolio, packets, lastsoi and other apps. GitHub pushes tested images to GHCR; Coolify pulls them. An admin laptop reaches Proxmox over Tailscale. A tools container runs Prometheus, Grafana, compose stacks and nightly backups.</title>
+            <defs><marker id="lab-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 8 4 0 8z" class="t-arrow"/></marker></defs>
+            {nodes.filter((n) => n.id === 'host').map((n) => (
+              <g class="lab-node lab-host" data-node={n.id} tabindex="0" role="button" aria-pressed="false" aria-label={`${n.label}, ${n.sub}`}>
+                <rect x={n.x} y={n.y} width={n.w} height={n.h} rx="10" />
+                <text x={n.x + 14} y={n.y + 20} class="t-label">{n.label}</text>
+                <text x={n.x + 100} y={n.y + 20} class="t-small">{n.sub}</text>
+              </g>
+            ))}
+            {boxes.map((b) => (
+              <g aria-hidden="true">
+                <rect x={b.x} y={b.y} width={b.w} height={b.h} rx="6" class="t-box" />
+                <text x={b.x + 10} y={b.y + 16} class="t-small">{b.label}</text>
+              </g>
+            ))}
+            {edges.map(([a, b]) => <path d={edgePath(a, b)} class="lab-edge" data-edge={`${a}-${b}`} marker-end="url(#lab-arr)" aria-hidden="true" />)}
+            {nodes.filter((n) => n.id !== 'host').map((n) => (
+              <g class="lab-node" data-node={n.id} tabindex="0" role="button" aria-pressed="false" aria-label={n.sub ? `${n.label}, ${n.sub}` : n.label}>
+                <rect x={n.x} y={n.y} width={n.w} height={n.h} rx="3" />
+                <text x={n.x + n.w / 2} y={n.sub ? n.y + 18 : n.y + n.h / 2 + 4} class="t-label t-mid">{n.label}</text>
+                {n.sub && <text x={n.x + n.w / 2} y={n.y + 33} class="t-small t-mid">{n.sub}</text>}
+              </g>
+            ))}
+          </svg>
+        </div>
+        <figcaption id="lab-say" class="lab-say" aria-live="polite">Select a path above, or any box on the map.</figcaption>
+      </figure>
+
+      <aside class="lab-panel" aria-labelledby="lab-name">
+        <h2 id="lab-name">{first.label}</h2>
+        <p id="lab-what">{first.what}</p>
+        <h3>Why it is built this way</h3>
+        <p id="lab-why">{first.why}</p>
+      </aside>
+    </div>
+
+    <section class="lab-builds" aria-labelledby="h-builds">
+      <h2 id="h-builds">Also built and running here</h2>
+      <div class="builds">
+        {builds.map((b) => (
+          <article>
+            <h3>{b.href ? <a href={b.href}>{b.title}</a> : b.title}</h3>
+            <p>{b.text}</p>
+            <p class="proof">{b.proof}</p>
+          </article>
+        ))}
+      </div>
+      <p class="lab-note">This map is a fixed drawing, not live data: the real host names, addresses and ports stay private. Prefer typing? Try the <a href="/cli/">terminal view</a>.</p>
+    </section>
+
+    <footer class="foot"><p>Static page, served by nginx on my own Coolify host. <a href="https://github.com/panmanzee/portfolio">Source</a></p></footer>
+  </main>
+  <script>
+    import '../client/lab';
+  </script>
+</Base>
